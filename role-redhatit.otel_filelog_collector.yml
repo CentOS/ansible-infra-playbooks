@@ -1,5 +1,5 @@
 ---
-- hosts: hostgroup-role-splunk
+- hosts: hostgroup-role-otel-collector
   become: True
   pre_tasks:
     - name: Checking if no-ansible file is there
@@ -14,7 +14,12 @@
         msg: "/etc/no-ansible file exists so skipping ansible run on this node"
 
   roles:
-    - redhatit.splunk_client
+    - role: redhatit.otel_filelog_collector
+      vars:
+        app_code: "STBE-002"
+        otel_auth_token: "{{ otel_filelog_collector_auth_token }}"
+        otel_skip_install: true
+        otel_filelog_config: "{{ otel_filelog_collector_config }}"
 
   post_tasks:
     - name: Touching ansible-run (monitored by Zabbix)

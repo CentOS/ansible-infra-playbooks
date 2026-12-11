@@ -275,9 +275,9 @@ roles:
   - src: https://github.com/CentOS/ansible-role-zabbix-proxy
     name: zabbix-proxy
     version: master 
-  - src: https://gitlab.cee.redhat.com/it-ansible/roles/redhatit.splunk_client.git
-    name: redhatit.splunk_client
-    version: master 
+  - src: https://gitlab.cee.redhat.com/it-ansible/roles/redhatit.otel_filelog_collector.git
+    name: redhatit.otel_filelog_collector
+    version: main
   - src: https://github.com/CentOS/ansible-role-zabbix-server
     name: zabbix-server
     version: master 
